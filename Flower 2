@@ -1,0 +1,25 @@
+import turtle
+import colorsys
+# Setup
+screen = turtle.Screen()
+screen.title("Rainbow Spiral Flower Animation")
+screen.bgcolor("Black")
+t= turtle.Turtle()
+t.speed(0)
+t.width(2)
+t.hideturtle()
+turtle.colormode(1.0)
+# Make drawing faster/smoother
+turtle.tracer(0)
+h= 0.0
+for i in range(500):
+    color = colorsys.hsv_to_rgb(h, 1, 1)
+    t.pencolor(color)
+    t.forward(i * 0.6)
+    t.right(59)
+    t.circle(40,80)  # change angle for different patterns
+    h =(h + 0.003) % 1.0  # Petal-like curve
+    if i % 5 == 0:
+        screen.update()
+screen.update() 
+turtle.done()
